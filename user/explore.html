@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeuroReads — Explore</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Kavoon&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<!-- Common CSS -->
+<link rel="stylesheet" href="user_common.css">
+<!-- Explore Specific CSS -->
+<link rel="stylesheet" href="explore.css">
+</head>
+
+<body>
+<div class="nr-wrapper">
+  <div class="nr-page">
+
+    <!-- Topbar (Common) -->
+    <header class="nr-topbar">
+      <div class="nr-logo-container">
+        <div class="nr-logo">NeuroReads</div>
+        <div class="nr-subtitle">Pages & Peace</div>
+      </div>
+      <div class="nr-search">
+        <div class="nr-search-container">
+          <input type="text" class="nr-search-input" placeholder="Search books, authors, genres...">
+          <button class="nr-search-btn">🔍</button>
+          <div class="nr-search-loading"></div>
+          <div class="nr-search-suggestions"></div>
+        </div>
+      </div>
+      <div class="nr-user-info">
+        <button title="notification" class="nr-notification-btn">🔔</button>
+        <div class="nr-user-profile" id="userProfile">
+          <img src="../icons/top-user.png" alt="User" class="nr-user-avatar">
+          <span class="nr-username">User XYZ</span>
+        </div>
+        
+        <!-- Dropdown Menu -->
+        <div class="nr-dropdown" id="userDropdown">
+          <ul>
+            <li><a href="profile.html"><img src="../icons/settings.png" alt=""> My Profile</a></li>
+            <li class="nr-dropdown-divider"></li>
+            <li><button id="logoutBtn"><img src="../icons/home.png" alt=""> Log Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar (Common) -->
+    <aside class="nr-sidebar">
+      <nav class="nr-side-nav">
+        <ul>
+          <li><a href="home.html"><img src="../icons/home.png" alt=""> Home</a></li>
+          <li><a href="explore.html" class="active"><img src="../icons/explore.png" alt=""> Explore</a></li>
+          <li><a href="mybooks.html"><img src="../icons/books.png" alt=""> My Books</a></li>
+          <li><a href="search.html"><img src="../icons/search.png" alt=""> Search</a></li>
+          <li><a href="user_settings.html"><img src="../icons/settings.png" alt=""> Settings</a></li>
+        </ul>
+      </nav>
+
+      <div class="nr-side-bottom">
+        <div style="font-size:12px;color:#9b8f86;">© Devcrafters Inc.</div>
+      </div>
+    </aside>
+
+    <!-- Main Content (Explore Specific) -->
+    <main class="nr-main">
+      <div class="container-fluid">
+        <!-- Featured This Season -->
+        <div class="book-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">Featured This Season</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="featuredSeason" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Best Sellers This Year -->
+        <div class="book-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">Best Sellers This Year</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="bestSellers" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- New Releases -->
+        <div class="book-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">New Releases</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="newReleases" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Classics Revisited -->
+        <div class="book-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">Classics Revisited</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="classics" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Reads -->
+        <div class="book-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">Quick Reads</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="quickReads" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Trending on Social Media -->
+        <div class="book-section">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="section-title m-0">Trending on Social Media</h3>
+            <button class="btn view-all-btn">View All</button>
+          </div>
+          <div id="trending" class="row g-4">
+            <!-- Books inserted dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JavaScript -->
+<script src="user_common.js"></script>
+<!-- Explore Specific JavaScript -->
+<script src="explore.js"></script>
+</body>
+</html>

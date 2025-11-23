@@ -1,0 +1,414 @@
+/* admin_user.css - USER MANAGEMENT SPECIFIC STYLES ONLY WITH BOOTSTRAP */
+
+/* Body Background */
+body {
+  background: #f8f9fa;
+}
+
+/* Main content adjustments for users page */
+
+/* ==========================
+   MAIN CONTENT AREA FIX
+========================== */
+
+/* Fix the main content area positioning */
+.nr-main {
+  grid-area: nr-main;
+  padding: 34px 48px !important;
+  background: #ffffff;
+  min-height: calc(100vh - var(--top-h));
+  overflow-y: auto;
+  height: calc(100vh - var(--top-h));
+  margin: 0 !important;
+  position: relative;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Ensure the container starts from the top */
+.account-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+
+
+/* Ensure content flows properly from top */
+.container-fluid:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Fix any potential grid issues */
+.nr-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--top-h) 1fr;
+  grid-template-areas:
+    "nr-top nr-top"
+    "nr-sidebar nr-main";
+  position: relative;
+}
+
+/* Ensure main content takes full available space */
+.nr-main {
+  grid-area: nr-main;
+  display: block !important;
+  position: static !important;
+}
+
+/* Remove any unwanted margins from bootstrap containers */
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Fix for the first row in main content */
+.nr-main > .container-fluid:first-child,
+.nr-main > .nr-books-header:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Ensure the books header starts at the top */
+.nr-books-header:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Fix for responsive design */
+@media (max-width: 768px) {
+  .nr-main {
+    padding: 20px !important;
+  }
+  
+  .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Users Header */
+.nr-users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.nr-users-title h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 32px;
+  color: #297a79;
+  margin-bottom: 5px;
+}
+.nr-users-title p {
+  color: #666;
+  font-size: 14px;
+}
+.nr-users-actions {
+  display: flex;
+  gap: 15px;
+}
+.nr-users-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Users Stats - Enhanced with Bootstrap */
+.nr-users-stats {
+  margin-bottom: 30px;
+}
+.nr-stat-card {
+  border-left: 4px solid var(--primary-color) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nr-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+.nr-stat-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(44, 134, 133, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+.nr-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+.nr-stat-label {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Users Filters */
+.nr-users-filters {
+  margin-bottom: 30px;
+}
+.nr-filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.nr-filters-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+  font-family: 'Fredoka', sans-serif;
+}
+.nr-filter-reset {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.nr-filters-grid {
+  display: grid;
+}
+.nr-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nr-filter-label {
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+  font-family: 'Fredoka', sans-serif;
+}
+.nr-filter-select, .nr-filter-input {
+  transition: border-color 0.3s ease;
+}
+.nr-filter-select:focus, .nr-filter-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(44, 134, 133, 0.25);
+}
+
+/* Users Table */
+.nr-users-table-container {
+  overflow: hidden;
+}
+.nr-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+.nr-table-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 18px;
+  font-family: 'Fredoka', sans-serif;
+}
+.nr-table-actions {
+  display: flex;
+  gap: 10px;
+}
+.nr-table-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.nr-users-table {
+  margin-bottom: 0;
+}
+.nr-users-table th {
+  background: #f8f9fa;
+  padding: 15px 20px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #e9ecef;
+  font-family: 'Fredoka', sans-serif;
+}
+.nr-users-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+  color: #6c757d;
+  vertical-align: middle;
+}
+.nr-users-table tr:hover {
+  background: #f8f9fa;
+}
+.nr-user-info-cell {
+  display: flex;
+  align-items: center;
+}
+.nr-user-avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.nr-user-details {
+  display: flex;
+  flex-direction: column;
+}
+.nr-user-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2px;
+  font-family: 'Poppins', sans-serif;
+}
+.nr-user-email {
+  color: #6c757d;
+  font-size: 12px;
+}
+
+/* Role and Status Badges */
+.nr-role-badge, .nr-status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.nr-role-badge.user {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.nr-role-badge.premium {
+  background: #fff3e0;
+  color: #f57c00;
+}
+.nr-role-badge.moderator {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+.nr-role-badge.admin {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+.nr-status-badge.active {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+.nr-status-badge.suspended {
+  background: #ffebee;
+  color: #d32f2f;
+}
+.nr-status-badge.inactive {
+  background: #f5f5f5;
+  color: #757575;
+}
+.nr-status-badge.pending {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+/* Action Buttons */
+.nr-action-buttons {
+  display: flex;
+  gap: 4px;
+}
+.nr-action-btn {
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  border: none;
+}
+.nr-action-btn.edit:hover {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.nr-action-btn.suspend:hover {
+  background: #fff3e0;
+  color: #f57c00;
+}
+.nr-action-btn.activate:hover {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+.nr-action-btn.delete:hover {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+/* Checkboxes */
+.form-check-input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Pagination */
+.nr-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nr-pagination-info {
+  color: #6c757d;
+  font-size: 14px;
+}
+.nr-pagination-controls {
+  display: flex;
+}
+
+/* Users specific responsive */
+@media (max-width: 768px) {
+  .nr-users-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .nr-users-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .nr-users-btn {
+    justify-content: center;
+  }
+  .nr-filters-grid {
+    grid-template-columns: 1fr;
+  }
+  .nr-users-table {
+    font-size: 14px;
+  }
+  .nr-users-table th,
+  .nr-users-table td {
+    padding: 10px 12px;
+  }
+  .nr-action-buttons {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nr-pagination {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .nr-user-info-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* Modal enhancements */
+.modal-header {
+  background: var(--primary-color);
+  color: white;
+}
+.modal-title {
+  font-family: 'Fredoka', sans-serif;
+}

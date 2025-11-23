@@ -1,0 +1,467 @@
+/* admin_sysSet.css - SYSTEM SETTINGS SPECIFIC STYLES WITH BOOTSTRAP */
+
+/* Body Background */
+body {
+  background: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main content adjustments */
+
+/* ==========================
+   MAIN CONTENT AREA FIX
+========================== */
+
+/* Fix the main content area positioning */
+.nr-main {
+  grid-area: nr-main;
+  padding: 34px 48px !important;
+  background: #ffffff;
+  min-height: calc(100vh - var(--top-h));
+  overflow-y: auto;
+  height: calc(100vh - var(--top-h));
+  margin: 0 !important;
+  position: relative;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Ensure the container starts from the top */
+.account-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Fix header positioning */
+
+
+/* Ensure content flows properly from top */
+.container-fluid:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Fix any potential grid issues */
+.nr-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--top-h) 1fr;
+  grid-template-areas:
+    "nr-top nr-top"
+    "nr-sidebar nr-main";
+  position: relative;
+}
+
+/* Ensure main content takes full available space */
+.nr-main {
+  grid-area: nr-main;
+  display: block !important;
+  position: static !important;
+}
+
+/* Remove any unwanted margins from bootstrap containers */
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Fix for the first row in main content */
+.nr-main > .container-fluid:first-child,
+.nr-main > .nr-books-header:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Ensure the books header starts at the top */
+.nr-books-header:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Fix for responsive design */
+@media (max-width: 768px) {
+  .nr-main {
+    padding: 20px !important;
+  }
+  
+  .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+/* Settings Header */
+.nr-settings-header {
+  border-bottom: 1px solid #e9ecef;
+}
+.nr-settings-title h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 32px;
+  color: #297a79;
+  margin-bottom: 5px;
+}
+.nr-settings-title p {
+  color: #666;
+  font-size: 14px;
+}
+.nr-settings-btn {
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 8px;
+}
+.nr-settings-btn img {
+  vertical-align: middle;
+}
+.btn-primary.nr-settings-btn {
+  background: var(--primary-color, #297a79);
+  border-color: var(--primary-color, #297a79);
+}
+.btn-primary.nr-settings-btn:hover {
+  background: var(--primary-dark, #1e5b5a);
+  border-color: var(--primary-dark, #1e5b5a);
+}
+.btn-secondary.nr-settings-btn {
+  background: #6c757d;
+  border-color: #6c757d;
+}
+.btn-secondary.nr-settings-btn:hover {
+  background: #5a6268;
+  border-color: #5a6268;
+}
+
+/* Settings Navigation */
+.nr-settings-nav.nav-tabs {
+  background: #e9ecef;
+  border-radius: 8px;
+  padding: 4px;
+  overflow-x: auto;
+}
+.nr-nav-item.nav-link {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #6c757d;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+.nr-nav-item.nav-link:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+.nr-nav-item.nav-link.active {
+  background: white;
+  color: var(--primary-color, #297a79);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.nr-nav-item.nav-link:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.nr-nav-item.nav-link:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+/* Settings Sections */
+.nr-settings-section {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #f1f3f4;
+}
+.nr-settings-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+.nr-settings-section h3 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+/* Form Elements */
+.nr-setting-label.form-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+.nr-setting-input.form-control,
+.nr-setting-select.form-select,
+.nr-setting-textarea.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  background: white;
+}
+.nr-setting-input.form-control:focus,
+.nr-setting-select.form-select:focus,
+.nr-setting-textarea.form-control:focus {
+  border-color: var(--primary-color, #297a79);
+  box-shadow: none;
+}
+.nr-setting-textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+.nr-setting-description.form-text {
+  color: #6c757d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Toggle Switches */
+.nr-toggle-wrapper {
+  padding: 12px 0;
+}
+.nr-toggle-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+.form-check-input.nr-toggle {
+  width: 50px;
+  height: 24px;
+  border-radius: 24px;
+  background-color: #ccc;
+  transition: background-color 0.4s ease;
+}
+.form-check-input.nr-toggle:checked {
+  background-color: var(--primary-color, #297a79);
+}
+.form-check-input.nr-toggle:focus {
+  box-shadow: none;
+}
+.form-check-input.nr-toggle::before {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: white;
+  transform: translateX(4px);
+  transition: transform 0.4s ease;
+}
+.form-check-input.nr-toggle:checked::before {
+  transform: translateX(30px);
+}
+
+/* Settings with Units */
+.nr-setting-with-unit.input-group .nr-setting-unit.input-group-text {
+  background: transparent;
+  border: 2px solid #e9ecef;
+  border-left: none;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+/* Setting Chips */
+.nr-setting-chips .nr-setting-chip.badge {
+  background: #e9ecef;
+  color: #495057;
+  border-radius: 16px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.nr-setting-chip-add.btn-outline-secondary {
+  border: 2px dashed #dee2e6;
+  border-radius: 16px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.nr-setting-chip-add.btn-outline-secondary:hover {
+  border-color: var(--primary-color, #297a79);
+  color: var(--primary-color, #297a79);
+  background: transparent;
+}
+
+/* Range Input */
+.nr-range-input.form-range {
+  height: 6px;
+  border-radius: 3px;
+  background: #e9ecef;
+}
+.nr-range-input.form-range::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color, #297a79);
+}
+.nr-range-labels {
+  font-size: 11px;
+  color: #6c757d;
+}
+
+/* Permissions Grid */
+.nr-permissions-grid .nr-permission-card.card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary-color, #297a79);
+}
+.nr-permission-header .card-title {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+.nr-permission-count.badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6c757d;
+}
+.nr-permission-description.card-text {
+  color: #6c757d;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.nr-permission-action.btn-outline-primary.edit:hover {
+  background: #e3f2fd;
+  border-color: #1976d2;
+  color: #1976d2;
+}
+.nr-permission-action.btn-outline-success.manage:hover {
+  background: #e8f5e8;
+  border-color: #388e3c;
+  color: #388e3c;
+}
+
+/* Templates List */
+.nr-template-item {
+  transition: background 0.3s ease;
+}
+.nr-template-item:hover {
+  background: #e9ecef !important;
+}
+.nr-template-info h4 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+.nr-template-info p {
+  color: #6c757d;
+  font-size: 13px;
+  margin: 0;
+}
+.nr-template-edit.btn-primary {
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--primary-color, #297a79);
+  border-color: var(--primary-color, #297a79);
+}
+.nr-template-edit.btn-primary:hover {
+  background: var(--primary-dark, #1e5b5a);
+  border-color: var(--primary-dark, #1e5b5a);
+}
+
+/* Security Status */
+.nr-security-item {
+  transition: background 0.3s ease;
+}
+.nr-security-icon.success {
+  background: #e8f5e8;
+}
+.nr-security-icon.warning {
+  background: #fff3e0;
+}
+.nr-security-name {
+  font-weight: 600;
+  color: #333;
+}
+.nr-security-status {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* Backup Actions */
+.nr-backup-btn.btn-primary {
+  background: var(--primary-color, #297a79);
+  border-color: var(--primary-color, #297a79);
+}
+.nr-backup-btn.btn-primary:hover {
+  background: var(--primary-dark, #1e5b5a);
+  border-color: var(--primary-dark, #1e5b5a);
+}
+.nr-backup-btn.btn-secondary {
+  background: #6c757d;
+  border-color: #6c757d;
+}
+.nr-backup-btn.btn-secondary:hover {
+  background: #5a6268;
+  border-color: #5a6268;
+}
+.nr-backup-info {
+  font-size: 14px;
+}
+
+/* Backups List */
+.nr-backup-item {
+  transition: background 0.3s ease;
+}
+.nr-backup-item:hover {
+  background: #e9ecef !important;
+}
+.nr-backup-icon.success {
+  background: #e8f5e8;
+}
+.nr-backup-name {
+  font-weight: 600;
+  color: #333;
+}
+.nr-backup-details {
+  color: #6c757d;
+  font-size: 12px;
+}
+.nr-backup-action.btn-outline-primary.download:hover {
+  background: #e8f5e8;
+  border-color: #388e3c;
+  color: #388e3c;
+}
+.nr-backup-action.btn-outline-warning.restore:hover {
+  background: #fff3e0;
+  border-color: #f57c00;
+  color: #f57c00;
+}
+
+/* Settings Footer */
+.nr-settings-footer {
+  margin-top: 30px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .nr-settings-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .nr-settings-actions {
+    flex-wrap: wrap;
+  }
+  .nr-nav-item.nav-link {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .nr-backup-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .nr-toggle-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .nr-template-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .nr-backup-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .nr-backup-actions {
+    align-self: flex-end;
+  }
+}
